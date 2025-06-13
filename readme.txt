@@ -1,9 +1,9 @@
 === Accessibility Widget ===
-Contributors: webgrrrl
+Contributors: webgrrrl, cookieyesdev
 Tags: accessibility, widget, formatting, style, wcag
 Requires at least: 4.6
-Tested up to: 6.4.3
-Stable tag: 2.2
+Tested up to: 6.6
+Stable tag: 2.2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,4 +37,4 @@ By default, the widget displays the letter "T" depending on the number of font s
 
 == Changelog ==
 
-Changelog has been moved here: https://z.webgrrrl.net/le.
+Changelog has been moved to the Plugin Homepage: https://z.webgrrrl.net/le.

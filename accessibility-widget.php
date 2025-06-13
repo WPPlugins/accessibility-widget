@@ -4,7 +4,7 @@
 * Plugin URI: http://webgrrrl.net/archives/accessibility-widget-revived.htm
 * Description: Enlarge text on your WP site with this widget. Revived plugin from tripcastradio.com.
 * Author: Lorna Timbah (webgrrrl)
-* Version: 2.2
+* Version: 2.2.1
 * Author URI: https://webgrrrl.net
 */
 class widget_accesstxt extends WP_Widget {
@@ -61,21 +61,21 @@ class widget_accesstxt extends WP_Widget {
   /** @see WP_Widget::update -- do not rename this */
   function update($new_instance, $old_instance) {
 		$instance = $old_instance;
-		$instance['title'] = strip_tags($new_instance['title']);
-		$instance['tags'] = strip_tags($new_instance['tags']);
-		$instance['fontsize'] = strip_tags($new_instance['fontsize']);
-		$instance['controls'] = strip_tags($new_instance['controls']);
-		$instance['tips'] = strip_tags($new_instance['tips']);
+		$instance['title'] = strip_tags(esc_attr($new_instance['title']));
+		$instance['tags'] = strip_tags(esc_attr($new_instance['tags']));
+		$instance['fontsize'] = strip_tags(esc_attr($new_instance['fontsize']));
+		$instance['controls'] = strip_tags(esc_attr($new_instance['controls']));
+		$instance['tips'] = strip_tags(esc_attr($new_instance['tips']));
     return $instance;
   }
   /** @see WP_Widget::form -- do not rename this */
   function form($instance) {
     $str_default = "90%, 100%, 110%, 120%";
-    $title = esc_attr($instance['title']);
-    $tags = ($instance['tags'] == "" ? "body,p,li,td" : esc_attr($instance['tags']));
-    $fontsize = ($instance['fontsize'] == "" ? $str_default : esc_attr($instance['fontsize']));
-    $controls = ($instance['controls'] == "" ? $str_default : esc_attr($instance['controls']));
-    $tips = ($instance['tips'] == "" ? $str_default : esc_attr($instance['tips']));
+    $title = strip_tags(esc_attr($instance['title']));
+    $tags = ($instance['tags'] == "" ? "body,p,li,td" : strip_tags(esc_attr($instance['tags'])));
+    $fontsize = ($instance['fontsize'] == "" ? $str_default : strip_tags(esc_attr($instance['fontsize'])));
+    $controls = ($instance['controls'] == "" ? $str_default : strip_tags(esc_attr($instance['controls'])));
+    $tips = ($instance['tips'] == "" ? $str_default : strip_tags(esc_attr($instance['tips'])));
   ?>
   <p>
     <label for="<?php echo $this->get_field_id('title'); ?>"><?php _e('Title:', 'accessibility-widget'); ?></label>
