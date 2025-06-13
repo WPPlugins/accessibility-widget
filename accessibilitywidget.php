@@ -3,9 +3,10 @@
 Plugin Name: Accessibility Widget
 Plugin URI: http://webgrrrl.net/archives/accessibility-widget-revived.htm
 Description: Adds a sidebar widget to enlarge text size in your WP site. Originally created by Tane of Digital Spaghetti (http://www.tripcastradio.com/) and revived by Lorna of WebGrrrl.net.
-Author: Lorna Timbah
+Author: Lorna Timbah (webgrrrl)
 Version: 1.2
 Author URI: http://webgrrrl.net
+Text Domain: accessibility-widget
 */
 class widget_accesstxt extends WP_Widget {
   /** constructor */
@@ -47,8 +48,10 @@ class widget_accesstxt extends WP_Widget {
 		</script>
     <ul>
       <li><?php
+      $controlscount = count($controls);
       foreach ($afontsize as $key => $value) {
-        echo "<a href=\"javascript:ts('body'," . $key . ")\" style=\"font-size:" . $value . "\">" . $controls[$key] . "</a>&nbsp;&nbsp;";
+        $icontrols = ($controlscount > 1 ? $key : 0);
+        echo "<a href=\"javascript:ts('body'," . $key . ")\" style=\"font-size:" . $value . "\">" . $controls[$icontrols] . "</a>&nbsp;&nbsp;";
       }
       ?></li>
     </ul>
