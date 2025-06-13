@@ -2,12 +2,14 @@
 Contributors: webgrrrl
 Tags: accessibility, widget, widgets, formatting, css, style, text, wcag
 Requires at least: 3.0.1
-Tested up to: 5.3.2
-Stable tag: 2.0.1
+Tested up to: 6.4.3
+Stable tag: 2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Adds a sidebar widget to change text size in your WP site. Always go back to the Widget settings after each version update to Save your settings.
+Adds a sidebar widget to change text size in your WP site. 
+Always go back to the Widget settings after each version update to Save your settings.
+Demo at https://demo.webgrrrl.net
 
 == Installation ==
 
@@ -38,8 +40,8 @@ This is where you set the font-size you want to enable for the users to use (rea
 *Set controller text:*
 By default, the widget displays the letter "T" depending on the number of font sizes you use; that is, if you set only two font-size, then only two letter T appears, and so forth. Starting with version 1.2, you can set it to use more meaningful words, like Small, Normal, Large for each size you specify. By default, the controller texts are set as 90%, 100%, 110%, and 120%.
 
-*Set tooltip text on mouse hover:*
-Write descriptive info here as tooltips, which appear when you move your mouse over a text controller. Each tooltip corresponds to the respective controller text as arranges in the "Set controller text" section. By default, the tooltip texts read as "90%", "100%", "110%", and "120%".
+*Set tooltip text:*
+By default, the widget displays the letter "T" depending on the number of font sizes you use; that is, if you set only two font-size, then only two letter T appears, and so forth. Starting with version 1.2, you can set it to use more meaningful words, like Small, Normal, Large for each size you specify. By default, the tooltip texts are set as 90%, 100%, 110%, and 120%.
 
 = Can I use this on a non-widgetized website / theme? =
 
@@ -47,8 +49,8 @@ Not tested, but theoretically yes, you can. Follow the Manual installation steps
 
 == Changelog ==
 
-= 2.0.1 =
-* Updated WP_Widget constructor to remove deprecated method.
+= 2.1 =
+* Updated widget to remove deprecated functions.
 
 = 2 =
 * Added a new function to display tooltip on mouse hover (HTML title tag).
