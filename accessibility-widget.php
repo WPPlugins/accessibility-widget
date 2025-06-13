@@ -4,14 +4,14 @@ Plugin Name: Accessibility Widget
 Plugin URI: http://webgrrrl.net/archives/accessibility-widget-revived.htm
 Description: Adds a sidebar widget to enlarge text size in your WP site. Originally created by Tane of Digital Spaghetti (http://www.tripcastradio.com/) and revived by Lorna of WebGrrrl.net.
 Author: Lorna Timbah (webgrrrl)
-Version: 2
+Version: 2.0.1
 Author URI: http://webgrrrl.net
 Text Domain: accessibility-widget
 */
 class widget_accesstxt extends WP_Widget {
   /** constructor */
   function widget_accesstxt() {
-    parent::WP_Widget(false, $name = 'Accessibility Widget');
+    WP_Widget::__construct(false, $name = 'Accessibility Widget');
   }
   /** @see WP_Widget::widget */
   function widget($args, $instance) {
