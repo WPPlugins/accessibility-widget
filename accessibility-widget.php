@@ -1,12 +1,11 @@
 <?php
 /*
-Plugin Name: Accessibility Widget
-Plugin URI: http://webgrrrl.net/archives/accessibility-widget-revived.htm
-Description: Adds a sidebar widget to enlarge text size in your WP site. Originally created by Tane of Digital Spaghetti (http://www.tripcastradio.com/) and revived by Lorna of WebGrrrl.net.
-Author: Lorna Timbah (webgrrrl)
-Version: 2.1
-Author URI: http://webgrrrl.net
-Text Domain: accessibility-widget
+* Plugin Name: Accessibility Widget
+* Plugin URI: http://webgrrrl.net/archives/accessibility-widget-revived.htm
+* Description: Enlarge text on your WP site with this widget. Revived plugin from tripcastradio.com.
+* Author: Lorna Timbah (webgrrrl)
+* Version: 2.2
+* Author URI: https://webgrrrl.net
 */
 class widget_accesstxt extends WP_Widget {
   /** constructor */
@@ -79,28 +78,24 @@ class widget_accesstxt extends WP_Widget {
     $tips = ($instance['tips'] == "" ? $str_default : esc_attr($instance['tips']));
   ?>
   <p>
-    <label for="<?php echo $this->get_field_id('title'); ?>"><?php _e('Title:'); ?></label>
+    <label for="<?php echo $this->get_field_id('title'); ?>"><?php _e('Title:', 'accessibility-widget'); ?></label>
     <input class="widefat" id="<?php echo $this->get_field_id('title'); ?>" name="<?php echo $this->get_field_name('title'); ?>" type="text" value="<?php echo $title; ?>" />
   </p>
   <p>
-    <label for="<?php echo $this->get_field_id('tags'); ?>"><?php _e('Resize the following HTML/CSS tags:'); ?></label>
+    <label for="<?php echo $this->get_field_id('tags'); ?>"><?php _e('Resize the following HTML/CSS tags (separate with a comma (,)):', 'accessibility-widget'); ?></label>
     <input class="widefat" id="<?php echo $this->get_field_id('tags'); ?>" name="<?php echo $this->get_field_name('tags'); ?>" type="text" value="<?php echo $tags; ?>" /><br />
-    Separate each tag with a comma (,)
   </p>
   <p>
-    <label for="<?php echo $this->get_field_id('fontsize'); ?>"><?php _e('Set to these sizes:'); ?></label>
+    <label for="<?php echo $this->get_field_id('fontsize'); ?>"><?php _e('Set to these sizes (separate with a comma (,)):', 'accessibility-widget'); ?></label>
     <input class="widefat" id="<?php echo $this->get_field_id('fontsize'); ?>" name="<?php echo $this->get_field_name('fontsize'); ?>" type="text" value="<?php echo $fontsize; ?>" /><br />
-    Separate each size with a comma (,)
   </p>
   <p>
-    <label for="<?php echo $this->get_field_id('controls'); ?>"><?php _e('Set controller text:'); ?></label>
+    <label for="<?php echo $this->get_field_id('controls'); ?>"><?php _e('Set controller text (separate with a comma (,)):', 'accessibility-widget'); ?></label>
     <input class="widefat" id="<?php echo $this->get_field_id('controls'); ?>" name="<?php echo $this->get_field_name('controls'); ?>" type="text" value="<?php echo $controls; ?>" /><br />
-    Separate each controller text with a comma (,)
   </p>
   <p>
-    <label for="<?php echo $this->get_field_id('tips'); ?>"><?php _e('Set tooltip text on mouse hover:'); ?></label>
+    <label for="<?php echo $this->get_field_id('tips'); ?>"><?php _e('Set tooltip text on mouse hover (separate with a comma (,)):', 'accessibility-widget'); ?></label>
     <input class="widefat" id="<?php echo $this->get_field_id('tips'); ?>" name="<?php echo $this->get_field_name('tips'); ?>" type="text" value="<?php echo $tips; ?>" /><br />
-    Separate each tooltip with a comma (,)
   </p>
   <?php
   }
