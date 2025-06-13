@@ -4,24 +4,25 @@ Plugin Name: Accessibility Widget
 Plugin URI: http://webgrrrl.net/archives/accessibility-widget-revived.htm
 Description: Adds a sidebar widget to enlarge text size in your WP site. Originally created by Tane of Digital Spaghetti (http://www.tripcastradio.com/) and revived by Lorna of WebGrrrl.net.
 Author: Lorna Timbah (webgrrrl)
-Version: 1.2
+Version: 2
 Author URI: http://webgrrrl.net
 Text Domain: accessibility-widget
 */
 class widget_accesstxt extends WP_Widget {
   /** constructor */
   function widget_accesstxt() {
-    parent::WP_Widget(false, $name = 'Accessibility Widget');	
+    parent::WP_Widget(false, $name = 'Accessibility Widget');
   }
   /** @see WP_Widget::widget */
   function widget($args, $instance) {
     extract( $args );
     $title = apply_filters('widget_title', $instance['title']);
-    $tags = str_replace(" ", "", $instance['tags']); // remove whitespaces             
+    $tags = str_replace(" ", "", $instance['tags']); // remove whitespaces
     $fontsize = str_replace(" ", "", $instance['fontsize']); // remove whitespaces
     $afontsize = explode(",", $fontsize); // transform into arrays
     $controls = explode(",", str_replace(" ", "", $instance['controls'])); // remove whitespaces then transform into arrays
-    
+    $tips = explode(",", $instance['tips']); // transform into arrays
+
     echo $before_widget;
     if ( $title ) echo $before_title . $title . $after_title;
     ?>
@@ -51,7 +52,7 @@ class widget_accesstxt extends WP_Widget {
       $controlscount = count($controls);
       foreach ($afontsize as $key => $value) {
         $icontrols = ($controlscount > 1 ? $key : 0);
-        echo "<a href=\"javascript:ts('body'," . $key . ")\" style=\"font-size:" . $value . "\">" . $controls[$icontrols] . "</a>&nbsp;&nbsp;";
+        echo "<a href=\"javascript:ts('body'," . $key . ")\" style=\"font-size:" . $value . "\" title=\"" . $tips[$icontrols] . "\">" . $controls[$icontrols] . "</a>&nbsp;&nbsp;";
       }
       ?></li>
     </ul>
@@ -59,20 +60,23 @@ class widget_accesstxt extends WP_Widget {
     <?php
   }
   /** @see WP_Widget::update -- do not rename this */
-  function update($new_instance, $old_instance) {		
+  function update($new_instance, $old_instance) {
 		$instance = $old_instance;
 		$instance['title'] = strip_tags($new_instance['title']);
 		$instance['tags'] = strip_tags($new_instance['tags']);
-		$instance['fontsize'] = strip_tags($new_instance['fontsize']);  
+		$instance['fontsize'] = strip_tags($new_instance['fontsize']);
 		$instance['controls'] = strip_tags($new_instance['controls']);
+		$instance['tips'] = strip_tags($new_instance['tips']);
     return $instance;
   }
   /** @see WP_Widget::form -- do not rename this */
   function form($instance) {
+    $str_default = "90%, 100%, 110%, 120%";
     $title = esc_attr($instance['title']);
     $tags = ($instance['tags'] == "" ? "body,p,li,td" : esc_attr($instance['tags']));
-    $fontsize = ($instance['fontsize'] == "" ? "90%, 100%, 110%, 120%" : esc_attr($instance['fontsize']));
-    $controls = ($instance['controls'] == "" ? "T" : esc_attr($instance['controls']));
+    $fontsize = ($instance['fontsize'] == "" ? $str_default : esc_attr($instance['fontsize']));
+    $controls = ($instance['controls'] == "" ? $str_default : esc_attr($instance['controls']));
+    $tips = ($instance['tips'] == "" ? $str_default : esc_attr($instance['tips']));
   ?>
   <p>
     <label for="<?php echo $this->get_field_id('title'); ?>"><?php _e('Title:'); ?></label>
@@ -93,8 +97,12 @@ class widget_accesstxt extends WP_Widget {
     <input class="widefat" id="<?php echo $this->get_field_id('controls'); ?>" name="<?php echo $this->get_field_name('controls'); ?>" type="text" value="<?php echo $controls; ?>" /><br />
     Separate each controller text with a comma (,)
   </p>
+  <p>
+    <label for="<?php echo $this->get_field_id('tips'); ?>"><?php _e('Set tooltip text on mouse hover:'); ?></label>
+    <input class="widefat" id="<?php echo $this->get_field_id('tips'); ?>" name="<?php echo $this->get_field_name('tips'); ?>" type="text" value="<?php echo $tips; ?>" /><br />
+    Separate each tooltip with a comma (,)
+  </p>
   <?php
   }
 } // end class widget_accesstxt
 add_action('widgets_init', create_function('', 'return register_widget("widget_accesstxt");'));
-?>
