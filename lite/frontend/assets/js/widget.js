@@ -1142,6 +1142,88 @@
     }
   });
 
+  // src/locales/lt.json
+  var require_lt = __commonJS({
+    "src/locales/lt.json"(exports, module) {
+      module.exports = {
+        "Accessibility menu": "Prieinamumo meniu",
+        "Reset settings": "Atkurti nustatymus",
+        Close: "U\u017Edaryti",
+        "Content adjustments": "Turinio koregavimai",
+        "Navigation adjustments": "Navigacijos koregavimai",
+        "Align Left": "Lygiuoti kair\u0117je",
+        "Adjust Font Size": "Koreguoti \u0161rifto dyd\u012F",
+        "Highlight Title": "Pary\u0161kinti antra\u0161t\u0119",
+        "Highlight Links": "Pary\u0161kinti nuorodas",
+        "Readable Font": "Skaitytinas \u0161riftas",
+        "Colour adjustments": "Spalv\u0173 koregavimai",
+        "Dark Contrast": "Tamsus kontrastas",
+        "Light Contrast": "\u0160viesus kontrastas",
+        "High Contrast": "Auk\u0161tas kontrastas",
+        "High Saturation": "Auk\u0161tas prisotinimas",
+        "Low Saturation": "\u017Demas prisotinimas",
+        Monochrome: "Vienaspalv\u0117",
+        Tools: "\u012Erankiai",
+        "Reading Guide": "Skaitymo gidas",
+        "Stop Animations": "Sustabdyti animacijas",
+        "Big Cursor": "Didelis \u017Eymeklis",
+        "Increase Font Size": "Padidinti \u0161rifto dyd\u012F",
+        "Decrease Font Size": "Suma\u017Einti \u0161rifto dyd\u012F",
+        "Letter Spacing": "Raid\u017Ei\u0173 tarpai",
+        "Line Height": "Eilu\u010Di\u0173 auk\u0161tis",
+        "Font Weight": "\u0160rifto storis",
+        "Dyslexia Font": "Disleksijos \u0161riftas",
+        Language: "Kalba",
+        "Accessibility widget": "Prieinamumo valdiklis",
+        "Accessibility Profiles": "Prieinamumo profiliai",
+        "Cognitive Disability": "Kognityvinis negalavimas",
+        "Seizure Safe": "Saugus nuo priepuoli\u0173",
+        "Accessibility statement": "Prieinamumo parei\u0161kimas"
+      };
+    }
+  });
+
+  // src/locales/lv.json
+  var require_lv = __commonJS({
+    "src/locales/lv.json"(exports, module) {
+      module.exports = {
+        "Accessibility menu": "Pieejam\u012Bbas izv\u0113lne",
+        "Reset settings": "Atiestat\u012Bt iestat\u012Bjumus",
+        Close: "Aizv\u0113rt",
+        "Content adjustments": "Satura piel\u0101gojumi",
+        "Navigation adjustments": "Navig\u0101cijas piel\u0101gojumi",
+        "Align Left": "Izl\u012Bdzin\u0101t pa kreisi",
+        "Adjust Font Size": "Piel\u0101got fonta izm\u0113ru",
+        "Highlight Title": "Izcelt virsrakstu",
+        "Highlight Links": "Izcelt saites",
+        "Readable Font": "Las\u0101ms fonts",
+        "Colour adjustments": "Kr\u0101su piel\u0101gojumi",
+        "Dark Contrast": "Tum\u0161s kontrasts",
+        "Light Contrast": "Gai\u0161s kontrasts",
+        "High Contrast": "Augsts kontrasts",
+        "High Saturation": "Augsts pies\u0101tin\u0101jums",
+        "Low Saturation": "Zems pies\u0101tin\u0101jums",
+        Monochrome: "Vienkr\u0101sains",
+        Tools: "R\u012Bki",
+        "Reading Guide": "Las\u012B\u0161anas vad\u012Bkla",
+        "Stop Animations": "Aptur\u0113t anim\u0101cijas",
+        "Big Cursor": "Liels kursors",
+        "Increase Font Size": "Palielin\u0101t fonta izm\u0113ru",
+        "Decrease Font Size": "Samazin\u0101t fonta izm\u0113ru",
+        "Letter Spacing": "Burtu atstarpes",
+        "Line Height": "Rindas augstums",
+        "Font Weight": "Fonta biezums",
+        "Dyslexia Font": "Fonts disleksijai",
+        Language: "Valoda",
+        "Accessibility widget": "Pieejam\u012Bbas logr\u012Bks",
+        "Accessibility Profiles": "Pieejam\u012Bbas profili",
+        "Cognitive Disability": "Kognit\u012Bvie trauc\u0113jumi",
+        "Seizure Safe": "Dro\u0161s pret l\u0113km\u0113m",
+        "Accessibility statement": "Pieejam\u012Bbas pazi\u0146ojums"
+      };
+    }
+  });
+
   // src/locales/ml.json
   var require_ml = __commonJS({
     "src/locales/ml.json"(exports, module) {
@@ -3168,6 +3250,8 @@
     "../locales/ko.json": () => Promise.resolve().then(() => __toESM(require_ko())),
     "../locales/ku.json": () => Promise.resolve().then(() => __toESM(require_ku())),
     "../locales/lb.json": () => Promise.resolve().then(() => __toESM(require_lb())),
+    "../locales/lt.json": () => Promise.resolve().then(() => __toESM(require_lt())),
+    "../locales/lv.json": () => Promise.resolve().then(() => __toESM(require_lv())),
     "../locales/ml.json": () => Promise.resolve().then(() => __toESM(require_ml())),
     "../locales/mn.json": () => Promise.resolve().then(() => __toESM(require_mn())),
     "../locales/ms.json": () => Promise.resolve().then(() => __toESM(require_ms())),
@@ -3223,6 +3307,8 @@
     { code: "kn", label: "\u0C95\u0CA8\u0CCD\u0CA8\u0CA1 (Kannada)" },
     { code: "ko", label: "\uD55C\uAD6D\uC5B4 (Korean)" },
     { code: "ku", label: "Kurd\xEE (Kurdish)" },
+    { code: "lt", label: "Lietuvi\u0173 (Lithuanian)" },
+    { code: "lv", label: "Latvie\u0161u (Latvian)" },
     { code: "lb", label: "L\xEBtzebuergesch (Luxembourgish)" },
     { code: "ml", label: "\u0D2E\u0D32\u0D2F\u0D3E\u0D33\u0D02 (Malayalam)" },
     { code: "mn", label: "\u041C\u043E\u043D\u0433\u043E\u043B (Mongolian)" },
@@ -3899,7 +3985,8 @@
     }),
     "bottom-left": (margins) => ({
       bottom: `${margins.bottom}px`,
-      left: `${margins.left}px`
+      left: `${margins.left}px`,
+      right: "auto"
     })
   };
   function getButtonStyle() {
