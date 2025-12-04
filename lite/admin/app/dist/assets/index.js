@@ -25014,6 +25014,7 @@ const LANGUAGES = [
   { code: "te", label: "తెలుగు (Telugu)" },
   { code: "th", label: "ไทย (Thai)" },
   { code: "tr", label: "Türkçe (Turkish)" },
+  { code: "uk", label: "Українська (Ukrainian)" },
   { code: "ur", label: "اردو (Urdu)" },
   { code: "vi", label: "Tiếng Việt (Vietnamese)" },
   { code: "zh-Hans", label: "简体中文 (Simplified Chinese)" },
@@ -26792,7 +26793,7 @@ function App() {
         " ",
         "to keep us going. This is just the first step from CookieYes toward a more inclusive web. More improvements on the way!"
       ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "cy:text-[13px] cy:font-[300] cy:text-black", children: "Version 3.0.6" })
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "cy:text-[13px] cy:font-[300] cy:text-black", children: "Version 3.0.7" })
     ] })
   ] }) }) });
 }

@@ -2,9 +2,9 @@
 Contributors: cookieyesdev
 Tags: web accessibility, wp accessibility, accessibility widget, wcag, ada
 Requires at least: 5.0.0
-Tested up to: 6.8
+Tested up to: 6.9
 Requires PHP: 5.6
-Stable tag: 3.0.6
+Stable tag: 3.0.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,12 @@ Absolutely. The plugin supports over 50 languages and adapts based on the select
 
 == Changelog ==
 
+= 3.0.7 2025-12-4 =
+
+[Compatibility] – Tested OK with WordPress version 6.9.
+[Add] - Ukrainian language support.
+[Fix] - Minor fixes.
+
 = 3.0.6 2025-10-16 =
 
 [Add] - Latvian and Lithuanian language support.
@@ -123,7 +129,8 @@ Absolutely. The plugin supports over 50 languages and adapts based on the select
 
 == Upgrade Notice ==
 
-= 3.0.6 =
+= 3.0.7 =
 
-[Add] - Latvian and Lithuanian language support.
+[Compatibility] – Tested OK with WordPress version 6.9.
+[Add] - Ukrainian language support.
 [Fix] - Minor fixes.
