@@ -2467,10 +2467,6 @@
           if (Array.from(element.classList).some((cls) => ICON_SELECTOR_SET.has(cls))) {
             return;
           }
-          if (multiply === 1) {
-            element.style.fontSize = "";
-            return;
-          }
           let originalFontSize = Number(element.dataset[ORIGINAL_FONT_SIZE_ATTR]) || parseInt(window.getComputedStyle(element).fontSize);
           if (isNaN(originalFontSize) || originalFontSize <= 0) {
             console.warn("Invalid original font size for element:", element);
