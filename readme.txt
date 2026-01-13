@@ -4,7 +4,7 @@ Tags: web accessibility, wp accessibility, accessibility widget, wcag, ada
 Requires at least: 5.0.0
 Tested up to: 6.9
 Requires PHP: 5.6
-Stable tag: 3.0.8
+Stable tag: 3.0.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,10 @@ Absolutely. The plugin supports over 50 languages and adapts based on the select
 
 == Changelog ==
 
+= 3.0.9 2026-01-13 =
+
+[Fix] - Font size override issue.
+
 = 3.0.8 2025-12-26 =
 
 [Fix] - Incorrect font size issue.
@@ -132,6 +136,10 @@ Absolutely. The plugin supports over 50 languages and adapts based on the select
 [Enhancement] - New improved UI
 
 == Upgrade Notice ==
+
+= 3.0.9 2026-01-13 =
+
+[Fix] - Font size override issue.
 
 = 3.0.8 2025-12-26 =
 

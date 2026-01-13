@@ -1,6 +1,6 @@
 /*!
       * WebYes Accessibility Widget v2.0.0
-      * (c) 2025 webyes
+      * (c) 2026 webyes
       */
 "use strict";
 (() => {
@@ -2474,6 +2474,10 @@
           }
           if (!element.dataset[ORIGINAL_FONT_SIZE_ATTR]) {
             element.dataset[ORIGINAL_FONT_SIZE_ATTR] = String(originalFontSize);
+          }
+          if (multiply === 1) {
+            element.style.fontSize = "";
+            return;
           }
           const newFontSize = originalFontSize * multiply;
           element.style.fontSize = `${newFontSize.toFixed(0)}px`;
