@@ -2455,6 +2455,7 @@
   var FONT_SIZE_SELECTOR = "h1,h2,h3,h4,h5,h6,p,a,dl,dt,li,ol,th,td,span,blockquote,.cya11y-text,div,button";
   var ICON_SELECTOR_SET = new Set(ICON_SELECTOR);
   var ORIGINAL_FONT_SIZE_ATTR = "cya11yOrgFontSize";
+  var ORIGINAL_INLINE_FONT_SIZE_ATTR = "cya11yOrgInlineFontSize";
   function adjustFontSize(multiply = 1) {
     try {
       if (typeof multiply !== "number" || multiply <= 0) {
@@ -2467,16 +2468,33 @@
           if (Array.from(element.classList).some((cls) => ICON_SELECTOR_SET.has(cls))) {
             return;
           }
-          let originalFontSize = Number(element.dataset[ORIGINAL_FONT_SIZE_ATTR]) || parseInt(window.getComputedStyle(element).fontSize);
+          const isFirstRun = !element.dataset[ORIGINAL_FONT_SIZE_ATTR];
+          if (isFirstRun) {
+            const originalInlineStyle = element.style.fontSize;
+            const computedFontSize = parseInt(window.getComputedStyle(element).fontSize);
+            if (isNaN(computedFontSize) || computedFontSize <= 0) {
+              console.warn("Invalid original font size for element:", element);
+              return;
+            }
+            element.dataset[ORIGINAL_FONT_SIZE_ATTR] = String(computedFontSize);
+            if (originalInlineStyle) {
+              element.dataset[ORIGINAL_INLINE_FONT_SIZE_ATTR] = originalInlineStyle;
+            }
+          }
+          const originalFontSize = Number(element.dataset[ORIGINAL_FONT_SIZE_ATTR]);
           if (isNaN(originalFontSize) || originalFontSize <= 0) {
-            console.warn("Invalid original font size for element:", element);
+            console.warn("Invalid stored original font size for element:", element);
             return;
           }
-          if (!element.dataset[ORIGINAL_FONT_SIZE_ATTR]) {
-            element.dataset[ORIGINAL_FONT_SIZE_ATTR] = String(originalFontSize);
-          }
           if (multiply === 1) {
-            element.style.fontSize = "";
+            if (isFirstRun) {
+              return;
+            }
+            if (element.dataset[ORIGINAL_INLINE_FONT_SIZE_ATTR]) {
+              element.style.fontSize = element.dataset[ORIGINAL_INLINE_FONT_SIZE_ATTR];
+            } else {
+              element.style.fontSize = "";
+            }
             return;
           }
           const newFontSize = originalFontSize * multiply;
@@ -2856,7 +2874,7 @@
 
   // src/views/menu/runAccessibility.ts
   function runAccessibility() {
-    adjustFontSize(userSettings?.fontSize);
+    adjustFontSize(userSettings?.states?.fontSize);
     renderTools();
     enableContrast(userSettings?.states?.contrast);
   }
