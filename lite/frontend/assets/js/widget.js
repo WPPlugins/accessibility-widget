@@ -2866,7 +2866,7 @@
     }
     const css = generateCSSFromConfig({
       ...filter,
-      selector: `*${filter.mainSelector}:not(#cya11y-container):not(#cya11y-container *):not(.cya11y-overlay)`
+      selector: `*${filter.mainSelector}:not(#cya11y-container):not(#cya11y-container *):not(.cya11y-overlay):not(.cya11y-rg-container):not(.cya11y-rg-container *)`
     });
     addStylesheet({ css, id: "cya11y-filter-style" });
     document.body.classList.add("cya11y-filter");
