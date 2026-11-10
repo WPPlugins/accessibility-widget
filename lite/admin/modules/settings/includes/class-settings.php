@@ -74,8 +74,9 @@ class Settings {
 				'desktop' => 'bottom-right',
 			),
 			'language'     => array(
-				'default'  => 'en',
-				'selected' => array(),
+				'default'      => 'en',
+				'selected'     => array(),
+				'showSelector' => true,
 			),
 			'margins'      => array(
 				'desktop' => array(
@@ -92,57 +93,56 @@ class Settings {
 				),
 			),
 			'primaryColor' => '#1863DC',
-			'modules'      => array(
-				'color'     => array(
-					'darkContrast'    => array(
-						'enabled' => true,
-					),
-					'lightContrast'   => array(
-						'enabled' => true,
-					),
-					'highContrast'    => array(
-						'enabled' => true,
-					),
-					'highSaturation'  => array(
-						'enabled' => true,
-					),
-					'lightSaturation' => array(
-						'monochrome' => true,
-					),
-					'content'         => array(
-						'highlightText'  => array(
-							'enabled' => true,
-						),
-						'highlightLinks' => array(
-							'enabled' => true,
-						),
-						'dyslexicFont'   => array(
-							'enabled' => true,
-						),
-						'letterSpacing'  => array(
-							'enabled' => true,
-						),
-						'lineHeight'     => array(
-							'enabled' => true,
-						),
-						'fontWeight'     => array(
-							'enabled' => true,
-						),
-					),
-				),
-			'statement' => array(
-				'enabled'         => false,
-				'url'             => '',
-				'displayInWidget' => false,
-				'generatedDate'   => '',
-				'formData'        => array(
-					'companyName'       => '',
-					'businessEmail'     => '',
-					'website'           => '',
-					'wcagStandard'      => 'WCAG 2.2 Level AA',
-					'conformanceStatus' => 'fully-conformant',
-				),
+			'keyboard'     => array(
+				'enabled'  => false,
+				'shortcut' => 'alt+a',
 			),
+			'modules'      => array(
+				'color'      => array(
+					'darkContrast'   => array( 'enabled' => true ),
+					'lightContrast'  => array( 'enabled' => true ),
+					'highContrast'   => array( 'enabled' => true ),
+					'highSaturation' => array( 'enabled' => true ),
+					'lowSaturation'  => array( 'enabled' => true ),
+					'monochrome'     => array( 'enabled' => true ),
+				),
+				'content'    => array(
+					'adjustFontSizing' => array( 'enabled' => true ),
+					'highlightTitle'   => array( 'enabled' => true ),
+					'highlightLinks'   => array( 'enabled' => true ),
+					'dyslexicFont'     => array( 'enabled' => true ),
+					'letterSpacing'    => array( 'enabled' => true ),
+					'lineHeight'       => array( 'enabled' => true ),
+					'fontWeight'       => array( 'enabled' => true ),
+					'textAlign'        => array( 'enabled' => true ),
+				),
+				'navigation' => array(
+					'readingGuide'    => array( 'enabled' => true ),
+					'pauseAnimations' => array( 'enabled' => true ),
+					'bigCursor'       => array( 'enabled' => true ),
+				),
+				'statement'  => array(
+					'enabled'         => false,
+					'url'             => '',
+					'displayInWidget' => false,
+					'generatedDate'   => '',
+					'formData'        => array(
+						'companyName'       => '',
+						'businessEmail'     => '',
+						'website'           => '',
+						'wcagStandard'      => 'WCAG 2.2 Level AA',
+						'conformanceStatus' => 'fully-conformant',
+					),
+				),
+				'profiles'   => array(
+					'enabled' => true,
+				),
+				'pageRead'   => array(
+					'enabled' => true,
+				),
+				'muteSounds' => array(
+					'enabled' => true,
+				),
 			),
 		);
 	}
@@ -222,7 +222,7 @@ class Settings {
 			if ( in_array( $key, $html_keys, true ) ) {
 				$result[ $key ] = \wp_kses_post( $settings[ $key ] );
 			} elseif ( is_array( $data ) ) {
-				$result[ $key ] = self::sanitize_widget_data( $settings[ $key ], $data );
+				$result[ $key ] = self::sanitize_widget_data( $settings[ $key ], $data, $excludes );
 			} else {
 				$result[ $key ] = self::sanitize_value( $settings[ $key ], $data );
 			}
@@ -230,20 +230,40 @@ class Settings {
 		return $result;
 	}
 
-	private static function sanitize_widget_data( $input, $default ) {
+	private static function sanitize_widget_data( $input, $default, $excludes = array() ) {
 		$result = array();
 		foreach ( $default as $key => $value ) {
+			// Excluded keys (e.g. 'selected') are plain lists, not templates to
+			// reconcile against — walking $default's (empty) keys would always
+			// discard whatever the caller submitted, so sanitize them as a list.
+			if ( in_array( $key, $excludes, true ) ) {
+				$result[ $key ] = self::sanitize_list( isset( $input[ $key ] ) ? $input[ $key ] : $value );
+				continue;
+			}
 			if ( ! isset( $input[ $key ] ) ) {
 				$result[ $key ] = $value;
 				continue;
 			}
 			if ( is_array( $value ) ) {
-				$result[ $key ] = self::sanitize_widget_data( $input[ $key ], $value );
+				$result[ $key ] = self::sanitize_widget_data( $input[ $key ], $value, $excludes );
 			} else {
 				$result[ $key ] = self::sanitize_value( $input[ $key ], $value );
 			}
 		}
 		return $result;
+	}
+
+	/**
+	 * Sanitize a flat list of scalar values (e.g. language codes).
+	 *
+	 * @param mixed $input Input value expected to be an array of strings.
+	 * @return array
+	 */
+	private static function sanitize_list( $input ) {
+		if ( ! is_array( $input ) ) {
+			return array();
+		}
+		return array_values( array_map( 'sanitize_text_field', array_filter( $input, 'is_string' ) ) );
 	}
 
 	private static function sanitize_value( $input, $default ) {

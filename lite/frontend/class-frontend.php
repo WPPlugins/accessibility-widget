@@ -141,9 +141,21 @@ class Frontend {
 	 * @return void
 	 */
 	public function enqueue_scripts() {
-		$suffix = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
-		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'assets/js/widget' . $suffix . '.js', array(), $this->version, true );
-		wp_localize_script( $this->plugin_name, '_cyA11yConfig', $this->get_store_data() );
+		$suffix      = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
+		$widget_file = 'assets/js/widget' . $suffix . '.js';
+		$widget_path = plugin_dir_path( __FILE__ ) . $widget_file;
+		// Release packages may ship only the minified bundle; fall back to it so
+		// SCRIPT_DEBUG sites don't 404 on widget.js and lose the widget entirely.
+		if ( '' === $suffix && ! file_exists( $widget_path ) ) {
+			$widget_file = 'assets/js/widget.min.js';
+			$widget_path = plugin_dir_path( __FILE__ ) . $widget_file;
+		}
+		// Version by file mtime so a rebuilt bundle always busts the browser cache;
+		// a static plugin version would keep serving stale JS after an update.
+		$widget_ver = file_exists( $widget_path ) ? filemtime( $widget_path ) : $this->version;
+		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . $widget_file, array(), $widget_ver, true );
+		$config = $this->get_store_data();
+		wp_localize_script( $this->plugin_name, '_cyA11yConfig', $config );
 		wp_localize_script(
 			$this->plugin_name,
 			'_cyA11yAssets',
@@ -151,7 +163,14 @@ class Frontend {
 				'fonts' => plugin_dir_url( __FILE__ ) . 'assets/fonts/',
 			)
 		);
-		wp_localize_script( $this->plugin_name, '_cyA11yStatementTemplates', $this->get_statement_templates() );
+		// The statement templates (~140 KB inline, all languages) are only consumed
+		// by the in-widget statement panel, which the widget renders only when
+		// displayInWidget is on and a company name exists (renderMenu.ts). Sites
+		// using an external statement URL never read them, so skip the payload.
+		$statement = isset( $config['modules']['statement'] ) ? $config['modules']['statement'] : array();
+		if ( ! empty( $statement['displayInWidget'] ) && ! empty( $statement['formData']['companyName'] ) ) {
+			wp_localize_script( $this->plugin_name, '_cyA11yStatementTemplates', $this->get_statement_templates() );
+		}
 	}
 
 	/**
@@ -187,6 +206,56 @@ class Frontend {
 	 * @return array
 	 */
 	public function get_store_data() {
-		return Settings::get_instance()->get();
+		$settings = Settings::get_instance()->get();
+		if ( isset( $settings['keyboard'] ) ) {
+			/**
+			 * Filters the keyboard shortcut for the accessibility widget.
+			 *
+			 * Use this to change the shortcut without touching admin settings.
+			 * Format: modifier+key, e.g. "alt+a", "shift+alt+w".
+			 * Takes effect immediately — no re-save required.
+			 *
+			 * @param string $shortcut Default shortcut value.
+			 */
+			$settings['keyboard']['shortcut'] = apply_filters( 'cya11y_keyboard_shortcut', 'alt+a' );
+		}
+
+		if ( isset( $settings['language'] ) ) {
+			/**
+			 * Filters whether the language selector card is shown inside the widget menu.
+			 *
+			 * Return false to hide the selector. The widget still auto-translates
+			 * (page/browser language first, then the default language chosen in the
+			 * admin settings); visitors only lose the manual override.
+			 * Takes effect immediately — no re-save required.
+			 *
+			 * @since 3.2.8
+			 *
+			 * @param bool $show Whether to show the selector. Defaults to the saved setting (true).
+			 */
+			$settings['language']['showSelector'] = (bool) apply_filters( 'cya11y_show_language_selector', $settings['language']['showSelector'] );
+		}
+
+		/**
+		 * Filters the keyboard focus-ring colour used inside the widget panel.
+		 *
+		 * Return a 3, 6, or 8-digit hex string (e.g. "#FFD400") to override the
+		 * auto-computed focus colour. Return null/false/empty to keep the default
+		 * behaviour (primary brand colour, or black for low-contrast primaries).
+		 *
+		 * Notes:
+		 * - The widget renders inside a Shadow DOM, so site-wide :focus CSS does
+		 *   not cascade in. This filter is the supported way to recolour the
+		 *   focus ring on widget chrome.
+		 * - Width / offset / glow are unchanged; only the colour swaps.
+		 *
+		 * @param string|null $color Filter return value; null by default.
+		 */
+		$focus_color_raw = apply_filters( 'cya11y_focus_ring_color', null );
+		$settings['focusRingColor'] = ( is_string( $focus_color_raw ) && preg_match( '/^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i', $focus_color_raw ) )
+			? $focus_color_raw
+			: null;
+
+		return $settings;
 	}
 }
